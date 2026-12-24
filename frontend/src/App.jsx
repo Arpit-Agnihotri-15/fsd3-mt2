@@ -15,6 +15,7 @@ export default function App() {
   const [registrations, setRegistrations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
 
   async function loadRecords() {
@@ -27,11 +28,19 @@ export default function App() {
     loadRecords().catch(error => setError(error.message)).finally(() => setLoading(false));
   }, []);
 
+  function navigate(name) {
+    setPage(name);
+    setNotice('');
+    setError('');
+  }
+
   async function save(action, data) {
+    setNotice('');
     setError('');
     setBusy(true);
     try {
       await action(data);
+      if (action === addRegistration) setNotice('Student registered successfully.');
     } catch (error) {
       setError(error.message);
       setBusy(false);
@@ -52,13 +61,14 @@ export default function App() {
     <>
       <header>
         <h1>Campus Event Registration System</h1>
-        <Navbar pages={pages} page={page} onChange={setPage} />
+        <Navbar pages={pages} page={page} onChange={navigate} />
       </header>
       <main>
+        {notice && <p role="status">{notice}</p>}
         {error && <p role="alert">{error}</p>}
         {loading ? <p role="status">Loading records…</p> : (
           <>
-            {page === 'Dashboard' && <Dashboard events={events} registrations={registrations} />}
+            {page === 'Dashboard' && <Dashboard onChange={navigate} events={events} registrations={registrations} />}
             {page === 'Manage Events' && (
               <Events events={events} onAdd={values => save(addEvent, values)}
                 onDelete={id => save(deleteEvent, id)} busy={busy} />

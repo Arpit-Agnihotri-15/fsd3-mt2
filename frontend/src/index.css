@@ -1,25 +1,49 @@
-* { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #162338; background: #f3f5f9; }
-#root { min-height: 100vh; display: flex; flex-direction: column; }
-header, footer { padding: 1rem max(1rem, calc((100% - 68rem) / 2)); background: #172b49; color: white; }
-h1 { margin: 0 0 1rem; font-size: clamp(1.4rem, 4vw, 2rem); }
-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
-nav button { background: #304a6e; }
-nav button[aria-current] { background: white; color: #172b49; }
-main { flex: 1; width: min(68rem, calc(100% - 2rem)); margin: 1rem auto 2rem; }
-.event-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; align-items: start; }
-form, article, .totals div, .table-wrap { background: white; border: 1px solid #d9e0ea; border-radius: .5rem; padding: 1rem; }
-form { max-width: 35rem; display: grid; gap: .75rem; }
-form h3, article h4 { margin: 0; }
-article { margin-bottom: .75rem; }
-label { display: grid; gap: .25rem; }
-input, textarea, select, button { font: inherit; border-radius: .3rem; padding: .5rem .7rem; }
-input, textarea, select { width: 100%; border: 1px solid #78879a; }
-button { justify-self: start; border: 0; background: #244d8a; color: white; cursor: pointer; }
-button:disabled { opacity: .6; cursor: default; }
-.totals { display: flex; gap: 1rem; flex-wrap: wrap; }
-dd { margin: 0; font-size: 1.6rem; font-weight: 700; }
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #d9e0ea; }
-[role="alert"] { color: #8d1822; }
+@import "tailwindcss";
+
+@layer base {
+  body { @apply bg-slate-50 text-slate-900 antialiased; }
+  #root { @apply min-h-dvh flex flex-col; }
+  header, footer { padding-inline: max(1rem, (100% - 66rem) / 2); }
+  header { @apply bg-slate-950 pt-7 text-white; }
+  h1 { @apply mb-6 text-xl sm:text-2xl font-semibold tracking-tight; }
+  nav { @apply grid grid-cols-2 sm:flex sm:gap-6; }
+  nav button {
+    @apply border-b-3 border-transparent py-3 text-xs sm:text-sm text-slate-300 hover:text-white;
+  }
+  nav button[aria-current] { @apply text-teal-200 border-teal-300; }
+  main { @apply mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-12 sm:py-12; }
+  h2 { @apply mb-7 text-3xl sm:text-4xl font-bold tracking-tight; }
+  h3, h4 { @apply text-lg font-semibold tracking-tight; }
+  button { @apply cursor-pointer font-semibold transition-colors disabled:opacity-50 disabled:cursor-default; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-500; }
+  form, article, .table-wrap, main p:only-of-type {
+    @apply rounded-2xl bg-white border border-slate-200 shadow-sm;
+  }
+  form { @apply grid gap-5 p-5 sm:p-7; }
+  label { @apply grid min-w-0 gap-2 text-sm font-medium; }
+  input, textarea, select {
+    @apply w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal text-base;
+  }
+  form button { @apply bg-teal-800 hover:bg-teal-900 text-white rounded-lg py-3 px-5 text-sm; }
+  section h3 { @apply mb-4; }
+  article { @apply p-6 mb-4 wrap-anywhere; }
+  article p { @apply my-2 text-sm text-slate-600; }
+  article button { @apply mt-3 text-rose-700 hover:underline text-sm; }
+  main > p, section > p { @apply p-5 mb-4 text-slate-600; }
+  p[role="alert"] { @apply text-red-800; }
+  p[role="status"] { @apply text-teal-800; }
+  table { @apply w-full text-left text-sm; }
+  th { @apply bg-slate-100 text-slate-600; }
+  th, td { @apply px-5 py-4; }
+  td { @apply border-t border-slate-100; }
+  footer { @apply py-5 text-sm text-slate-600 border-t border-slate-200; }
+}
+
+@layer components {
+  .event-layout, .totals { @apply grid items-start gap-6 md:grid-cols-2; }
+  .totals div { @apply rounded-2xl p-7 sm:p-9; }
+  .totals dt { @apply text-base font-medium; }
+  .totals dd { @apply mt-3 text-6xl font-semibold tracking-tight tabular-nums; }
+  .totals button { @apply block w-full text-left mt-8 pt-4 text-sm tracking-normal border-t border-current/20 hover:underline; }
+  .table-wrap { @apply overflow-x-auto; }
+}

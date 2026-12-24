@@ -6,7 +6,7 @@ export default function RegistrationForm({ events, onSubmit, busy }) {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form className="max-w-3xl sm:grid-cols-2 sm:[&>label:last-of-type]:col-span-2" onSubmit={submit}>
       <label>Student name<input name="studentName" required /></label>
       <label>Roll number<input name="rollNumber" required /></label>
       <label>Email<input type="email" name="email" required /></label>
@@ -14,7 +14,7 @@ export default function RegistrationForm({ events, onSubmit, busy }) {
       <label>Event
         <select name="eventId" defaultValue="" required>
           <option value="" disabled>{events.length ? 'Select an event' : 'No events available'}</option>
-          {events.map(event => <option key={event._id} value={event._id}>{event.title}</option>)}
+          {events.map(event => <option key={event._id} value={event._id}>{event.title} · {event.eventDate.slice(0, 10)} · {event.venue}</option>)}
         </select>
       </label>
       <button disabled={busy || !events.length}>Register</button>

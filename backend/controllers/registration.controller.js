@@ -13,5 +13,5 @@ export async function registerStudent(req, res) {
 }
 
 export async function listRegistrations(_req, res) {
-  res.json(await Registration.find().populate('eventId', 'title').sort({ createdAt: -1 }));
+  res.json(await Registration.find().populate('eventId', 'title venue eventDate').sort({ createdAt: -1 }));
 }

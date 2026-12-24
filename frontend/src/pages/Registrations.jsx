@@ -12,7 +12,15 @@ export default function Registrations({ registrations }) {
               {registrations.map(item => (
                 <tr key={item._id}>
                   <td>{item.studentName}</td><td>{item.rollNumber}</td><td>{item.email}</td>
-                  <td>{item.department}</td><td>{item.eventId?.title ?? 'Deleted event'}</td>
+                  <td>{item.department}</td>
+                  <td>
+                    {item.eventId?.title ?? 'Deleted event'}
+                    {item.eventId && (
+                      <span className="block text-xs text-slate-600">
+                        {item.eventId.eventDate.slice(0, 10)} · {item.eventId.venue}
+                      </span>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
