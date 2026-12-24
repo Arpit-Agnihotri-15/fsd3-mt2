@@ -1,0 +1,23 @@
+export default function RegistrationForm({ events, onSubmit, busy }) {
+  async function submit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (await onSubmit(Object.fromEntries(new FormData(form)))) form.reset();
+  }
+
+  return (
+    <form onSubmit={submit}>
+      <label>Student name<input name="studentName" required /></label>
+      <label>Roll number<input name="rollNumber" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Department<input name="department" required /></label>
+      <label>Event
+        <select name="eventId" defaultValue="" required>
+          <option value="" disabled>{events.length ? 'Select an event' : 'No events available'}</option>
+          {events.map(event => <option key={event._id} value={event._id}>{event.title}</option>)}
+        </select>
+      </label>
+      <button disabled={busy || !events.length}>Register</button>
+    </form>
+  );
+}
