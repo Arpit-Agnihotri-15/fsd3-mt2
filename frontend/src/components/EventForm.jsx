@@ -8,10 +8,10 @@ export default function EventForm({ onSubmit, busy }) {
   }
 
   return (
-    <form onSubmit={submit}>
-      <h3>Add Event</h3>
-      <label>Title<input name="title" required /></label>
-      <label>Description<textarea name="description" required /></label>
+    <form className="sm:grid-cols-2" onSubmit={submit}>
+      <h3 className="col-span-full">Add Event</h3>
+      <label className="col-span-full">Title<input name="title" required /></label>
+      <label className="col-span-full">Description<textarea name="description" required /></label>
       <label>Category
         <select name="category" defaultValue="" required>
           <option value="" disabled>Select a category</option>
@@ -24,7 +24,7 @@ export default function EventForm({ onSubmit, busy }) {
       <label>Venue<input name="venue" required /></label>
       <label>Event date<input type="date" name="eventDate" required /></label>
       <label>Maximum participants<input type="number" name="maxParticipants" min="1" required /></label>
-      <button disabled={busy}>Add event</button>
+      <button className="col-span-full sm:justify-self-start" disabled={busy}>Add event</button>
     </form>
   );
 }

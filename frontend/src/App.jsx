@@ -1,3 +1,4 @@
+import { GraduationCap } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import RegistrationForm from './components/RegistrationForm.jsx';
@@ -60,7 +61,10 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>Campus Event Registration System</h1>
+        <h1>
+          <GraduationCap aria-hidden="true" />
+          Campus Event Registration System
+        </h1>
         <Navbar pages={pages} page={page} onChange={navigate} />
       </header>
       <main>
@@ -83,7 +87,7 @@ export default function App() {
           </>
         )}
       </main>
-      <footer>Arpit Agnihotri · Roll number 2500320100287</footer>
+      <footer><strong>Arpit Agnihotri</strong><span>Roll number 2500320100287</span></footer>
     </>
   );
 }

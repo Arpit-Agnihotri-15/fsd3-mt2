@@ -1,49 +1,66 @@
 @import "tailwindcss";
+@import "@fontsource-variable/dm-sans/index.css";
+
+@theme {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+}
 
 @layer base {
-  body { @apply bg-slate-50 text-slate-900 antialiased; }
+  body { @apply bg-[#f6f8fb] font-sans text-slate-900 antialiased; }
   #root { @apply min-h-dvh flex flex-col; }
-  header, footer { padding-inline: max(1rem, (100% - 66rem) / 2); }
-  header { @apply bg-slate-950 pt-7 text-white; }
-  h1 { @apply mb-6 text-xl sm:text-2xl font-semibold tracking-tight; }
-  nav { @apply grid grid-cols-2 sm:flex sm:gap-6; }
+  header, main, footer { padding-inline: max(1.125rem, (100% - 66rem) / 2); }
+  header { @apply bg-[#101e32] pt-6 sm:pt-8 text-white; }
+  h1 { @apply flex items-center gap-3 mb-5 text-xl leading-tight sm:text-2xl font-semibold tracking-tight; }
+  h1 svg { @apply size-11 shrink-0 rounded-xl bg-teal-300 p-2 text-slate-950; }
+  nav { @apply grid grid-cols-2 gap-x-2 md:flex md:gap-8; }
   nav button {
-    @apply border-b-3 border-transparent py-3 text-xs sm:text-sm text-slate-300 hover:text-white;
+    @apply flex items-center gap-2 border-b-3 border-transparent py-3.5 text-left text-[13px] sm:text-[15px] text-slate-300 hover:text-white;
   }
+  nav svg { @apply hidden min-[390px]:block shrink-0; }
   nav button[aria-current] { @apply text-teal-200 border-teal-300; }
-  main { @apply mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-12 sm:py-12; }
-  h2 { @apply mb-7 text-3xl sm:text-4xl font-bold tracking-tight; }
-  h3, h4 { @apply text-lg font-semibold tracking-tight; }
+  main { @apply flex-1 py-8 sm:py-12; }
+  h2 { @apply mb-6 sm:mb-8 text-3xl sm:text-[2.5rem] leading-tight font-bold tracking-[-0.04em]; }
+  h3, h4 { @apply text-xl font-bold tracking-tight; }
   button { @apply cursor-pointer font-semibold transition-colors disabled:opacity-50 disabled:cursor-default; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-teal-500; }
-  form, article, .table-wrap, main p:only-of-type {
+  form, article, .table-wrap, main > p, section > p {
     @apply rounded-2xl bg-white border border-slate-200 shadow-sm;
   }
   form { @apply grid gap-5 p-5 sm:p-7; }
-  label { @apply grid min-w-0 gap-2 text-sm font-medium; }
+  label { @apply grid min-w-0 gap-2 text-sm font-semibold text-slate-700; }
   input, textarea, select {
-    @apply w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal text-base;
+    @apply w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal text-base text-slate-950;
   }
-  form button { @apply bg-teal-800 hover:bg-teal-900 text-white rounded-lg py-3 px-5 text-sm; }
-  section h3 { @apply mb-4; }
+  input, select { @apply h-12; }
+  textarea { @apply min-h-24; }
+  form button { @apply bg-teal-800 hover:bg-teal-900 text-white rounded-lg py-3 px-7 text-[15px]; }
+  section { @apply min-w-0 sm:pt-7; }
+  section h3 { @apply mb-5; }
   article { @apply p-6 mb-4 wrap-anywhere; }
-  article p { @apply my-2 text-sm text-slate-600; }
+  article p { @apply my-2 text-[15px] leading-6 text-slate-600; }
   article button { @apply mt-3 text-rose-700 hover:underline text-sm; }
-  main > p, section > p { @apply p-5 mb-4 text-slate-600; }
+  main > p, section > p { @apply p-6 mb-4 text-slate-600 wrap-anywhere; }
   p[role="alert"] { @apply text-red-800; }
   p[role="status"] { @apply text-teal-800; }
-  table { @apply w-full text-left text-sm; }
-  th { @apply bg-slate-100 text-slate-600; }
+  table { @apply w-full text-left text-[15px]; }
+  th { @apply bg-slate-100 text-sm font-semibold text-slate-600 whitespace-nowrap; }
   th, td { @apply px-5 py-4; }
-  td { @apply border-t border-slate-100; }
-  footer { @apply py-5 text-sm text-slate-600 border-t border-slate-200; }
+  td { @apply border-t border-slate-100 align-top; }
+  td:first-child { @apply font-semibold; }
+  td span { @apply mt-1; }
+  footer { @apply flex flex-wrap justify-between gap-x-5 gap-y-1 py-6 text-sm text-slate-600 border-t border-slate-200 tabular-nums; }
+  footer strong { @apply font-semibold text-slate-800; }
 }
 
 @layer components {
-  .event-layout, .totals { @apply grid items-start gap-6 md:grid-cols-2; }
-  .totals div { @apply rounded-2xl p-7 sm:p-9; }
-  .totals dt { @apply text-base font-medium; }
-  .totals dd { @apply mt-3 text-6xl font-semibold tracking-tight tabular-nums; }
-  .totals button { @apply block w-full text-left mt-8 pt-4 text-sm tracking-normal border-t border-current/20 hover:underline; }
+  .event-layout, .totals { @apply grid gap-5 sm:gap-7; }
+  .event-layout { @apply items-start lg:grid-cols-[1.15fr_1fr]; }
+  .totals { @apply sm:grid-cols-2; }
+  .totals div { @apply rounded-3xl px-6 pt-6 sm:px-8 sm:pt-8; }
+  .totals dt { @apply flex items-center gap-3 text-lg font-semibold tracking-tight; }
+  .totals dt svg { @apply size-10 rounded-xl bg-white/30 p-2; }
+  .totals dd { @apply mt-5 text-6xl sm:text-7xl font-semibold tracking-tight tabular-nums; }
+  .totals button { @apply flex items-center justify-between w-full mt-6 py-5 text-[15px] leading-6 tracking-normal border-t border-current/20 hover:underline; }
+  .totals button svg { @apply size-5; }
   .table-wrap { @apply overflow-x-auto; }
 }
